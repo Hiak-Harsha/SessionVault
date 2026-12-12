@@ -1,0 +1,19 @@
+[project]
+name = "session-vault"
+version = "1.1.0"
+description = "Full-laptop workspace & application preservation system with crash protection for Windows"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.6.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"

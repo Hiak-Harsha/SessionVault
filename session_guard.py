@@ -63,8 +63,10 @@ def load_guard_state():
 
 def save_guard_state(state):
     os.makedirs(VAULT_DIR, exist_ok=True)
-    with open(GUARD_FILE, 'w', encoding='utf-8') as f:
+    tmp_path = GUARD_FILE + ".tmp"
+    with open(tmp_path, 'w', encoding='utf-8') as f:
         json.dump(state, f, indent=2)
+    os.replace(tmp_path, GUARD_FILE)
 
 def take_snapshot(is_emergency=False):
     battery = get_battery_status()

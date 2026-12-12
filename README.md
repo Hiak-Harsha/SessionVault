@@ -64,3 +64,9 @@ spin "Lenovo Touchpad Troubleshooting"
 | `agy-resume` | `agyr` | Resume latest or selected Antigravity CLI session |
 | `session-vault list` | `svault list` | View current sessions safeguarded in vault |
 | `session-vault clear` | `svault clear` | Clear all stored sessions |
+
+---
+
+## License
+
+MIT License — see [LICENSE](LICENSE) for details.

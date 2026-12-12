@@ -34,8 +34,10 @@ def load_vault():
 def save_vault(data):
     os.makedirs(VAULT_DIR, exist_ok=True)
     data["last_updated"] = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    with open(VAULT_FILE, 'w', encoding='utf-8') as f:
+    tmp_path = VAULT_FILE + ".tmp"
+    with open(tmp_path, 'w', encoding='utf-8') as f:
         json.dump(data, f, indent=2)
+    os.replace(tmp_path, VAULT_FILE)
 
 def scan_explorer_folders():
     ps_script = """
